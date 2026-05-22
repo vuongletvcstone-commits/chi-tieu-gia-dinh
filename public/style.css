@@ -1,0 +1,447 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f0f2f5;
+  color: #1a1a2e;
+  padding-bottom: 80px;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #fff;
+  border-top: 1px solid #e8e8e8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  z-index: 100;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.08);
+}
+
+.nav-brand {
+  font-weight: 700;
+  font-size: 15px;
+  color: #6c63ff;
+}
+
+.nav-tabs { display: flex; gap: 4px; }
+
+.tab {
+  background: none;
+  border: none;
+  font-size: 22px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.tab:hover { background: #f0eeff; }
+.tab.active { background: #6c63ff22; }
+
+/* ── TAB CONTENT ── */
+.tab-content { display: none; padding: 16px; }
+.tab-content.active { display: block; }
+
+/* ── SUMMARY CARDS ── */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.sum-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 10px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+
+.sum-label {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.sum-amount {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sum-card.income .sum-amount { color: #22c55e; }
+.sum-card.expense .sum-amount { color: #ef4444; }
+.sum-card.balance .sum-amount { color: #6c63ff; }
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin: 18px 0 10px;
+}
+
+/* ── GIAO DỊCH LIST ── */
+.gd-list { display: flex; flex-direction: column; gap: 8px; }
+
+.gd-item {
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 1px 6px rgba(0,0,0,.05);
+}
+
+.gd-icon {
+  font-size: 24px;
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.gd-icon.chi { background: #fee2e2; }
+.gd-icon.thu { background: #dcfce7; }
+
+.gd-info { flex: 1; min-width: 0; }
+
+.gd-cat {
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gd-meta {
+  font-size: 12px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.gd-right { text-align: right; flex-shrink: 0; }
+
+.gd-amount {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.gd-amount.chi { color: #ef4444; }
+.gd-amount.thu { color: #22c55e; }
+
+.gd-delete {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  opacity: .4;
+  transition: opacity .15s;
+}
+
+.gd-delete:hover { opacity: 1; }
+
+/* ── BUDGET BARS ── */
+.budget-bar-item {
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 6px rgba(0,0,0,.05);
+}
+
+.budget-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.budget-bar-label { font-weight: 600; }
+
+.budget-bar-nums { color: #888; font-size: 12px; }
+
+.budget-bar-track {
+  background: #f0f0f0;
+  border-radius: 99px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.budget-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width .4s;
+}
+
+.budget-bar-fill.ok { background: #22c55e; }
+.budget-bar-fill.warn { background: #f59e0b; }
+.budget-bar-fill.over { background: #ef4444; }
+
+/* ── FORM CARD ── */
+.form-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.07);
+}
+
+.form-card h2 { margin-bottom: 18px; font-size: 18px; }
+
+.hint { font-size: 13px; color: #888; margin-bottom: 14px; }
+
+.form-group { margin-bottom: 16px; }
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.form-group input[type="number"],
+.form-group input[type="text"],
+.form-group input[type="date"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 12px;
+  font-size: 16px;
+  background: #fafafa;
+  transition: border-color .2s;
+  outline: none;
+}
+
+.form-group input:focus { border-color: #6c63ff; background: #fff; }
+
+/* ── QUICK AMOUNTS ── */
+.quick-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.quick-amounts button {
+  padding: 6px 14px;
+  background: #f0eeff;
+  color: #6c63ff;
+  border: none;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.quick-amounts button:hover { background: #6c63ff; color: #fff; }
+
+/* ── TYPE TOGGLE ── */
+.type-toggle {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.type-btn {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #e8e8e8;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.type-btn.active.chi { border-color: #ef4444; background: #fee2e2; color: #ef4444; }
+.type-btn.active.thu { border-color: #22c55e; background: #dcfce7; color: #22c55e; }
+
+/* ── CATEGORY GRID ── */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.cat-btn {
+  border: 2px solid #e8e8e8;
+  border-radius: 12px;
+  background: #fff;
+  padding: 10px 4px;
+  cursor: pointer;
+  text-align: center;
+  transition: all .15s;
+}
+
+.cat-btn .cat-emoji { font-size: 22px; display: block; }
+.cat-btn .cat-name { font-size: 10px; color: #666; margin-top: 4px; display: block; }
+
+.cat-btn:hover { border-color: #6c63ff; background: #f0eeff; }
+.cat-btn.active { border-color: #6c63ff; background: #6c63ff; }
+.cat-btn.active .cat-name { color: #fff; }
+
+/* ── PERSON TOGGLE ── */
+.person-toggle { display: flex; gap: 10px; }
+
+.person-btn {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #e8e8e8;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.person-btn.active { border-color: #6c63ff; background: #6c63ff; color: #fff; }
+
+/* ── SCAN ẢNH ── */
+.scan-section {
+  margin-bottom: 12px;
+}
+
+.btn-scan {
+  width: 100%;
+  padding: 12px;
+  background: #fff;
+  color: #6c63ff;
+  border: 2px dashed #6c63ff;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.btn-scan:hover { background: #f0eeff; }
+
+.scan-status {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 20px;
+  text-align: center;
+}
+
+/* ── SUBMIT ── */
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  background: #6c63ff;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background .2s;
+}
+
+.btn-submit:hover { background: #5a51e8; }
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.filter-bar select {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 14px;
+  outline: none;
+}
+
+/* ── CHART BOX ── */
+.chart-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+
+.chart-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+/* ── BÁO CÁO THEO NGƯỜI ── */
+.bc-nguoi-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+
+.bc-nguoi-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.bc-nguoi-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 4px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.bc-nguoi-row:last-child { border-bottom: none; }
+
+/* ── NGÂN SÁCH INPUT ── */
+.ns-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ns-emoji { font-size: 22px; width: 36px; text-align: center; }
+
+.ns-label { flex: 1; font-size: 14px; font-weight: 500; }
+
+.ns-input {
+  width: 130px;
+  padding: 8px 10px;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: right;
+  outline: none;
+}
+
+.ns-input:focus { border-color: #6c63ff; }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.empty-state .empty-icon { font-size: 40px; margin-bottom: 10px; }

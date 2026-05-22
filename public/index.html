@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💰 Chi Tiêu Gia Đình</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">💰 Chi Tiêu</div>
+  <div class="nav-tabs">
+    <button class="tab active" onclick="showTab('home')">🏠</button>
+    <button class="tab" onclick="showTab('them')">➕</button>
+    <button class="tab" onclick="showTab('lichsu')">📋</button>
+    <button class="tab" onclick="showTab('baocao')">📊</button>
+    <button class="tab" onclick="showTab('nganSach')">🎯</button>
+  </div>
+</nav>
+
+<!-- TAB: TỔNG QUAN -->
+<div id="tab-home" class="tab-content active">
+  <div class="summary-cards">
+    <div class="sum-card income">
+      <div class="sum-label">Thu tháng này</div>
+      <div class="sum-amount" id="total-thu">0 ₫</div>
+    </div>
+    <div class="sum-card expense">
+      <div class="sum-label">Chi tháng này</div>
+      <div class="sum-amount" id="total-chi">0 ₫</div>
+    </div>
+    <div class="sum-card balance">
+      <div class="sum-label">Còn lại</div>
+      <div class="sum-amount" id="total-conlai">0 ₫</div>
+    </div>
+  </div>
+
+  <div class="section-title">Giao dịch hôm nay</div>
+  <div id="list-homnay" class="gd-list"></div>
+
+  <div class="section-title">Ngân sách tháng này</div>
+  <div id="budget-bars"></div>
+</div>
+
+<!-- TAB: THÊM GIAO DỊCH -->
+<div id="tab-them" class="tab-content">
+  <div class="form-card">
+    <h2>➕ Thêm giao dịch</h2>
+
+    <div class="type-toggle">
+      <button class="type-btn active" id="btn-chi" onclick="setType('chi')">💸 Chi tiền</button>
+      <button class="type-btn" id="btn-thu" onclick="setType('thu')">💵 Thu tiền</button>
+    </div>
+
+    <div class="form-group">
+      <label>Số tiền</label>
+      <input type="number" id="input-sotien" placeholder="0" min="0" inputmode="numeric">
+      <div class="quick-amounts">
+        <button onclick="setAmount(10000)">10K</button>
+        <button onclick="setAmount(20000)">20K</button>
+        <button onclick="setAmount(50000)">50K</button>
+        <button onclick="setAmount(100000)">100K</button>
+        <button onclick="setAmount(200000)">200K</button>
+        <button onclick="setAmount(500000)">500K</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Danh mục</label>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Người chi</label>
+      <div class="person-toggle">
+        <button class="person-btn active" id="btn-vuong" onclick="setPerson('Vương')">👨 Vương</button>
+        <button class="person-btn" id="btn-vo" onclick="setPerson('Vợ')">👩 Vợ</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Ghi chú (tuỳ chọn)</label>
+      <input type="text" id="input-ghichu" placeholder="Mô tả chi tiết...">
+    </div>
+
+    <div class="form-group">
+      <label>Ngày</label>
+      <input type="date" id="input-ngay">
+    </div>
+
+    <div class="scan-section">
+      <button class="btn-scan" onclick="document.getElementById('input-anh').click()">
+        📷 Scan hóa đơn bằng AI
+      </button>
+      <input type="file" id="input-anh" accept="image/*" capture="environment"
+             style="display:none" onchange="scanAnh(this)">
+      <div id="scan-status" class="scan-status"></div>
+    </div>
+
+    <button class="btn-submit" onclick="themGiaoDich()">✅ Lưu giao dịch</button>
+  </div>
+</div>
+
+<!-- TAB: LỊCH SỬ -->
+<div id="tab-lichsu" class="tab-content">
+  <div class="filter-bar">
+    <select id="filter-thang" onchange="renderLichSu()"></select>
+    <select id="filter-nguoi" onchange="renderLichSu()">
+      <option value="">Tất cả</option>
+      <option value="Vương">Vương</option>
+      <option value="Vợ">Vợ</option>
+    </select>
+  </div>
+  <div id="list-lichsu" class="gd-list"></div>
+</div>
+
+<!-- TAB: BÁO CÁO -->
+<div id="tab-baocao" class="tab-content">
+  <div class="filter-bar">
+    <select id="bc-thang" onchange="renderBaoCao()"></select>
+  </div>
+  <div class="chart-box">
+    <div class="chart-title">Chi theo danh mục</div>
+    <canvas id="chart-danhmuc"></canvas>
+  </div>
+  <div class="chart-box">
+    <div class="chart-title">Thu - Chi theo ngày</div>
+    <canvas id="chart-ngay"></canvas>
+  </div>
+  <div id="bc-theo-nguoi"></div>
+</div>
+
+<!-- TAB: NGÂN SÁCH -->
+<div id="tab-nganSach" class="tab-content">
+  <div class="form-card">
+    <h2>🎯 Ngân sách tháng</h2>
+    <p class="hint">Đặt giới hạn chi tiêu cho từng danh mục</p>
+    <div id="ns-list"></div>
+    <button class="btn-submit" onclick="luuNganSach()">💾 Lưu ngân sách</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
